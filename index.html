@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ห้องสมุดออนไลน์ โรงเรียนบ้านตะกุย (ค้ำคูณบำรุง)</title>
+<meta name="description" content="ห้องสมุดออนไลน์ โรงเรียนบ้านตะกุย (ค้ำคูณบำรุง) รวมใบความรู้ สื่อการเรียนรู้ และ e-Book ทุกกลุ่มสาระ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16214f; --ink2:#2b3a7a; --sun:#ffd43b; --coral:#ff6b6b; --mint:#20c0a8; --sky:#4dabf7;
+  --bg:#f2f6ff; --card:#ffffff; --line:#dfe6f7; --muted:#5d6a93; --danger:#e03131; --ok:#2f9e44;
+  --r:16px; --shadow:0 6px 20px rgba(22,33,79,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Sarabun',system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--ink);background:var(--bg)}
+h1,h2,h3,h4{font-family:'Kanit','Sarabun',sans-serif;margin:0;line-height:1.3}
+a{color:var(--ink2)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+img{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.hide{display:none!important}
+
+/* header */
+header.top{background:var(--ink);color:#fff;position:sticky;top:0;z-index:30;box-shadow:0 2px 12px rgba(0,0,0,.2)}
+.top .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;min-width:0}
+.logo{width:46px;height:46px;border-radius:12px;background:var(--sun);display:grid;place-items:center;font-size:26px;overflow:hidden;flex:none}
+.logo img{width:100%;height:100%;object-fit:cover}
+.brand b{font-family:Kanit;font-size:19px;display:block;line-height:1.2}
+.brand small{opacity:.8;font-size:13px;display:block}
+.gsearch{flex:1;min-width:200px;position:relative}
+.gsearch input{width:100%;border:0;border-radius:999px;padding:10px 16px 10px 42px;background:#fff;color:var(--ink)}
+.gsearch span{position:absolute;left:15px;top:50%;transform:translateY(-50%)}
+nav.menu{display:flex;gap:6px;flex-wrap:wrap}
+nav.menu a,nav.menu button{color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;border:0;background:transparent;cursor:pointer;font-weight:600}
+nav.menu a:hover,nav.menu button:hover,nav.menu a.on{background:var(--ink2)}
+nav.menu .cta{background:var(--sun);color:var(--ink)}
+nav.menu .cta:hover{background:#ffe066}
+
+/* hero */
+.hero{background:linear-gradient(160deg,var(--ink) 0%,var(--ink2) 100%);color:#fff;padding:38px 0 0;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(28px,5vw,46px);font-weight:700}
+.hero h1 em{font-style:normal;color:var(--sun)}
+.hero p{max-width:640px;font-size:18px;opacity:.92;margin:10px 0 22px}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:10px 18px;border-radius:14px;min-width:130px}
+.stat b{font-family:Kanit;font-size:26px;display:block;line-height:1.1}
+.stat small{opacity:.85}
+.spines{display:flex;align-items:flex-end;gap:4px;height:44px;margin-top:6px}
+.spines i{flex:1;border-radius:6px 6px 0 0;display:block}
+
+/* sections */
+main{padding:26px 0 60px;min-height:60vh}
+.sec-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:6px 0 16px;flex-wrap:wrap}
+.sec-title h2{font-size:26px}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
+.cover{position:relative;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}
+.cover .em{font-size:64px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.subj{cursor:pointer;border:0;padding:0;text-align:left;border-bottom:6px solid var(--c,var(--sky));transition:transform .15s}
+.subj:hover{transform:translateY(-4px)}
+.subj .lab{padding:12px 14px}
+.subj h3{font-size:20px}
+.subj small{color:var(--muted)}
+.item{cursor:pointer;transition:transform .15s}
+.item:hover{transform:translateY(-3px)}
+.item .cover{aspect-ratio:16/10}
+.item .cover .em{font-size:48px}
+.item .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.item h3{font-size:18px}
+.item .sum{margin:0;color:var(--muted);font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-weight:600}
+.tag.c{color:#fff;border:0}
+.foot{margin-top:auto;display:flex;justify-content:space-between;color:var(--muted);font-size:14px;gap:8px}
+
+/* subject page */
+.banner{border-radius:20px;padding:22px 24px;color:#fff;display:flex;gap:18px;align-items:center;margin-bottom:18px;background:var(--c)}
+.banner .em{font-size:54px}
+.banner h2{font-size:30px}
+.banner p{margin:0;opacity:.95}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;align-items:center}
+.toolbar input,.toolbar select{padding:9px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;min-width:0}
+.toolbar input{flex:1;min-width:180px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid var(--line);background:#fff;padding:6px 14px;border-radius:999px;cursor:pointer;font-weight:600}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.add{border-style:dashed;color:var(--ink2)}
+.unit-h{margin:24px 0 12px;font-size:20px;display:flex;align-items:center;gap:10px}
+.unit-h::after{content:"";flex:1;height:2px;background:var(--line)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.seg button{border:0;background:transparent;padding:8px 14px;cursor:pointer;font-weight:600}
+.seg button.on{background:var(--ink);color:#fff}
+
+/* buttons / forms */
+.btn{border:0;border-radius:12px;padding:9px 18px;cursor:pointer;font-weight:700;background:var(--ink);color:#fff;display:inline-flex;gap:6px;align-items:center;text-decoration:none}
+.btn:hover{background:var(--ink2)}
+.btn.sun{background:var(--sun);color:var(--ink)}.btn.sun:hover{background:#ffe066}
+.btn.mint{background:var(--mint)}.btn.coral{background:var(--coral)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.ghost:hover{background:var(--bg)}
+.btn.sm{padding:5px 11px;font-size:14px;border-radius:9px}
+.btn:disabled{opacity:.6;cursor:wait}
+label.f{display:block;font-weight:600;margin:12px 0 4px}
+.in{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+textarea.in{min-height:110px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{font-size:14px;color:var(--muted)}
+.panel{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);border:1px solid var(--line);padding:18px}
+
+/* table */
+.tw{overflow-x:auto;background:#fff;border-radius:var(--r);box-shadow:var(--shadow);border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:16px}
+th{background:var(--ink);color:#fff;font-family:Kanit;font-weight:500;white-space:nowrap;position:sticky;top:0}
+tr:hover td{background:#f8faff}
+td .acts{display:flex;gap:6px;flex-wrap:wrap}
+.t-title{font-weight:700;cursor:pointer;color:var(--ink2)}
+.empty{text-align:center;padding:40px 10px;color:var(--muted)}
+
+/* tabs */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{border:1px solid var(--line);background:#fff;padding:8px 16px;border-radius:12px;cursor:pointer;font-weight:700}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(10,16,48,.62);z-index:60;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:20px 12px}
+.sheet{background:#fff;border-radius:20px;width:100%;max-width:720px;padding:22px;position:relative;margin:auto 0}
+.sheet.wide{max-width:1000px}
+.sheet .x{position:absolute;right:12px;top:10px;border:0;background:var(--bg);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:16px;z-index:2}
+.sheet h2{font-size:24px;margin-bottom:6px;padding-right:40px}
+.dcover{border-radius:14px;overflow:hidden;margin:10px 0}
+.dcover img{width:100%;max-height:360px;object-fit:contain;background:#eef2ff;display:block}
+.viewer{width:100%;height:72vh;border:1px solid var(--line);border-radius:12px;margin-top:10px}
+.linkrow{display:grid;grid-template-columns:1fr 2fr auto;gap:8px;margin-bottom:8px}
+.preview{max-width:200px;max-height:140px;border-radius:10px;margin-top:6px;display:block}
+.links a.l{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;margin-bottom:8px;font-weight:600}
+.links a.l:hover{background:var(--bg)}
+
+/* guestbook */
+.gb{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:20px;align-items:start}
+.msg{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.msg p{margin:6px 0 0;white-space:pre-wrap;word-break:break-word}
+.radio{display:flex;gap:8px;flex-wrap:wrap}
+.radio label{border:2px solid var(--line);border-radius:12px;padding:6px 14px;cursor:pointer;font-weight:600}
+.radio input{position:absolute;opacity:0}
+.radio input:checked+span{color:var(--ink)}
+.radio label:has(input:checked){border-color:var(--ink);background:var(--sun)}
+.b-ทั่วไป{background:var(--sky)}.b-นร{background:var(--mint)}.b-ครู{background:var(--coral)}
+
+/* misc */
+#loader{position:fixed;inset:0;background:rgba(255,255,255,.65);z-index:90;display:grid;place-items:center}
+#loader div{background:var(--ink);color:#fff;padding:14px 26px;border-radius:14px;font-weight:700}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:12px;z-index:100;box-shadow:var(--shadow);max-width:92vw}
+#toast.err{background:var(--danger)}
+footer{background:var(--ink);color:#cdd5f5;padding:22px 0;text-align:center;font-size:15px}
+.err-box{background:#fff0f0;border:1px solid #ffc9c9;color:#a61e1e;padding:12px 16px;border-radius:12px}
+
+@media (max-width:820px){
+  .gb{grid-template-columns:1fr}
+  .row2{grid-template-columns:1fr}
+  .linkrow{grid-template-columns:1fr}
+  .banner{flex-direction:column;align-items:flex-start}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .cover .em{font-size:44px}
+  .gsearch{order:3;flex-basis:100%}
+  .viewer{height:60vh}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#/"><span class="logo" id="logo">📚</span><span><b id="siteName">ห้องสมุดออนไลน์</b><small id="schoolName">โรงเรียนบ้านตะกุย (ค้ำคูณบำรุง)</small></span></a>
+    <div class="gsearch"><span>🔎</span><input id="gq" type="search" placeholder="ค้นหาเรื่อง หน่วย วิชา หรือเนื้อหา..." aria-label="ค้นหา"></div>
+    <nav class="menu" id="menu"></nav>
+  </div>
+</header>
+<main><div class="wrap" id="app"><div class="empty">กำลังโหลด...</div></div></main>
+<footer><div class="wrap" id="foot"></div></footer>
+<div id="loader" class="hide"><div>กำลังดำเนินการ...</div></div>
+<div id="toast" class="hide"></div>
+
+<script>
+/* ============ ตั้งค่า: วาง URL ของ Web app (ลงท้ายด้วย /exec) ============ */
+const API_URL = 'PASTE_YOUR_WEB_APP_URL_HERE';
+
+const LEVELS = ['ทุกช่วงชั้น','อนุบาล','ช่วงชั้นที่ 1 (ป.1-3)','ช่วงชั้นที่ 2 (ป.4-6)','ช่วงชั้นที่ 3 (ม.1-3)',
+  'ป.1','ป.2','ป.3','ป.4','ป.5','ป.6','ม.1','ม.2','ม.3'];
+const GB_TYPES = ['บุคคลทั่วไป','นักเรียน','ครู'];
+const GB_CLS = {'บุคคลทั่วไป':'b-ทั่วไป','นักเรียน':'b-นร','ครู':'b-ครู'};
+const MAX_IMG = 5*1024*1024, MAX_PDF = 20*1024*1024;
+
+const S = {settings:{},subjects:[],subcats:[],items:[],views:{},
+  user:JSON.parse(localStorage.getItem('lib_user')||'null'),token:localStorage.getItem('lib_token')||'',
+  q:'',tab:'items',mine:null,mgSubject:'',mgQ:'',view:localStorage.getItem('lib_view')||'cards',
+  sub:{id:'',cat:'',q:'',level:''},gb:[],loaded:false};
+
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=n=>(Number(n)||0).toLocaleString('th-TH');
+const GBASE='https://lh3.googleusercontent.com/d/';
+function img(v,w){ if(!v) return ''; const p=v.split('~'); return p[1]==='gif'?GBASE+p[0]:GBASE+p[0]+'=w'+(w||800); }
+function fmtDate(d){ if(!d) return ''; const x=new Date(d+'T00:00:00'); return isNaN(x)?d:x.toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'}); }
+function fmtTime(t){ const x=new Date(t); return isNaN(x)?'':x.toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'}); }
+const subj=id=>S.subjects.find(s=>s.id===id)||{name:'-',emoji:'📚',color:'#4dabf7',id:''};
+const cat=id=>S.subcats.find(c=>c.id===id);
+const isAdmin=()=>S.user&&S.user.role==='admin';
+const canEdit=i=>S.user&&(S.user.role==='admin'||i.owner===S.user.username);
+const views=k=>S.views[k]||0;
+const itemViews=i=>views('item:'+i.id);
+
+/* ============ API ============ */
+function loading(on){ $('#loader').classList.toggle('hide',!on); }
+function toast(msg,err){ const t=$('#toast'); t.textContent=msg; t.className=err?'err':''; clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.add('hide'),err?5000:2600); }
+async function api(action,data,quiet){
+  if(!quiet) loading(true);
+  try{
+    const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action,token:S.token},data||{}))});
+    const j=await r.json();
+    if(!j.ok){ if(/เข้าสู่ระบบ/.test(j.error)&&S.token) setUser(null,''); throw new Error(j.error); }
+    return j.data;
+  }catch(e){ if(e instanceof TypeError) throw new Error('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ตหรือ URL ที่ตั้งค่าไว้'); throw e; }
+  finally{ if(!quiet) loading(false); }
+}
+async function run(fn,okMsg){ try{ const r=await fn(); if(okMsg) toast(okMsg); return r; }catch(e){ toast(e.message,true); return undefined; } }
+function setUser(u,t){ S.user=u; S.token=t; if(u){localStorage.setItem('lib_user',JSON.stringify(u));localStorage.setItem('lib_token',t);}else{localStorage.removeItem('lib_user');localStorage.removeItem('lib_token');} renderMenu(); }
+async function loadData(quiet){
+  const d=await api('bootstrap',{},quiet);
+  S.settings=d.settings;S.subjects=d.subjects;S.subcats=d.subcats;S.items=d.items;S.views=d.views;S.loaded=true;
+  applySettings();
+}
+function applySettings(){
+  const s=S.settings;
+  $('#siteName').textContent=s.siteName||'ห้องสมุดออนไลน์';
+  $('#schoolName').textContent=s.schoolName||'';
+  $('#logo').innerHTML=s.logoId?`<img src="${img(s.logoId,200)}" alt="โลโก้" onerror="this.parentNode.textContent='📚'">`:'📚';
+  document.title=(s.siteName||'ห้องสมุดออนไลน์')+' '+(s.schoolName||'');
+}
+function hitOnce(key){
+  const k='hit_'+key; if(sessionStorage.getItem(k)) return;
+  sessionStorage.setItem(k,'1');
+  api('hit',{key},true).then(n=>{S.views[key]=n; if(key==='home') refreshCounters();}).catch(()=>{});
+}
+function refreshCounters(){ const e=$('#cnt-home'); if(e) e.textContent=num(views('home')); }
+
+/* ============ ไฟล์ ============ */
+function b64(blob){ return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=()=>rej(new Error('อ่านไฟล์ไม่สำเร็จ'));r.readAsDataURL(blob);}); }
+async function prepImage(file){
+  if(!/^image\/(jpeg|png|gif|webp)$/.test(file.type)) throw new Error('รูปภาพรองรับเฉพาะ JPG, PNG, GIF, WebP');
+  if(file.size>MAX_IMG) throw new Error('รูปภาพต้องมีขนาดไม่เกิน 5 MB');
+  let blob=file;
+  if(file.type!=='image/gif'){
+    try{
+      const bmp=await createImageBitmap(file), max=1600;
+      if(bmp.width>max){ const c=document.createElement('canvas'); c.width=max; c.height=Math.round(bmp.height*max/bmp.width);
+        c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+        blob=await new Promise(r=>c.toBlob(r,file.type==='image/png'?'image/png':'image/jpeg',.88)); }
+    }catch(e){ blob=file; }
+  }
+  return {name:file.name,mime:blob.type,data:await b64(blob)};
+}
+async function prepPdf(file){
+  if(file.type!=='application/pdf'&&!/\.pdf$/i.test(file.name)) throw new Error('ไฟล์ต้องเป็น PDF เท่านั้น');
+  if(file.size>MAX_PDF) throw new Error('ไฟล์ PDF ต้องไม่เกิน 20 MB');
+  return {name:file.name,mime:'application/pdf',data:await b64(file)};
+}
+function pickFile(accept){ return new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept=accept;i.onchange=()=>res(i.files[0]||null);i.click();}); }
+
+/* ============ Modal ============ */
+function modal(html,cls){
+  closeModal();
+  const m=document.createElement('div'); m.className='modal'; m.id='modal';
+  m.innerHTML=`<div class="sheet ${cls||''}" role="dialog" aria-modal="true"><button class="x" data-close aria-label="ปิด">✕</button>${html}</div>`;
+  m.addEventListener('mousedown',e=>{ if(e.target===m) closeModal(); });
+  m.addEventListener('click',e=>{ if(e.target.closest('[data-close]')) closeModal(); });
+  document.body.appendChild(m); document.body.style.overflow='hidden'; return m;
+}
+function closeModal(){ const m=$('#modal'); if(m) m.remove(); document.body.style.overflow=''; }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+
+/* ============ Header / Menu ============ */
+function renderMenu(){
+  const h=location.hash||'#/';
+  const on=p=>h.startsWith(p)?'on':'';
+  $('#menu').innerHTML=`<a href="#/" class="${h==='#/'||h===''?'on':''}">🏠 หน้าหลัก</a>
+    <a href="#/guestbook" class="${on('#/guestbook')}">✍️ สมุดเยี่ยม</a>
+    ${S.user?`<a href="#/manage" class="${on('#/manage')}">⚙️ จัดการ</a><button data-act="logout">ออกจากระบบ (${esc(S.user.name)})</button>`
+            :`<button class="cta" data-act="login">🔑 เข้าสู่ระบบ</button>`}`;
+}
+let gqT; $('#gq').addEventListener('input',e=>{
+  clearTimeout(gqT); gqT=setTimeout(()=>{ S.q=e.target.value.trim();
+    if(S.q&&location.hash!=='#/search') location.hash='#/search';
+    else if(S.q) renderSearch();
+    else if(location.hash==='#/search') location.hash='#/'; },250);
+});
+
+/* ============ Router ============ */
+function route(scroll){
+  renderMenu();
+  if(!S.loaded) return;
+  const [p,arg]=(location.hash.replace(/^#\/?/,'')).split('/');
+  if(p==='s'&&arg) renderSubject(arg);
+  else if(p==='search') renderSearch();
+  else if(p==='guestbook') renderGuestbook();
+  else if(p==='manage') renderManage();
+  else renderHome();
+  if(scroll) window.scrollTo(0,0);
+  renderFoot();
+}
+window.addEventListener('hashchange',()=>route(true));
+function renderFoot(){ $('#foot').innerHTML=`© ${new Date().getFullYear()+543} ${esc(S.settings.schoolName||'')} · ผู้เข้าชมทั้งหมด ${num(views('home'))} ครั้ง`; }
+
+/* ============ หน้าหลัก ============ */
+function subjectCard(s){
+  const n=S.items.filter(i=>i.subjectId===s.id).length;
+  return `<button class="card subj" style="--c:${esc(s.color)}" data-act="goSubject" data-id="${s.id}">
+    ${cover(s.imageId,s,600)}
+    <div class="lab"><h3>${esc(s.name)}</h3><small>${num(n)} รายการ · เข้าชม ${num(views('subject:'+s.id))}</small></div></button>`;
+}
+function cover(v,s,w){
+  return `<div class="cover" style="background:linear-gradient(135deg,${esc(s.color)},${esc(s.color)}aa)"><span class="em">${esc(s.emoji)}</span>${v?`<img loading="lazy" src="${img(v,w)}" alt="" onerror="this.remove()">`:''}</div>`;
+}
+function renderHome(){
+  hitOnce('home');
+  $('#app').innerHTML=`
+  <section class="hero" style="margin:-26px -16px 26px;padding-left:16px;padding-right:16px;border-radius:0 0 28px 28px">
+    <div class="wrap" style="padding:0 0">
+      <h1>อ่าน เรียนรู้ ค้นคว้า<br><em>ได้ทุกที่ ทุกเวลา</em></h1>
+      <p>${esc(S.settings.tagline||'')}</p>
+      <div class="stats">
+        <div class="stat"><b id="cnt-home">${num(views('home'))}</b><small>ผู้เข้าชมทั้งหมด</small></div>
+        <div class="stat"><b>${num(S.items.length)}</b><small>สื่อการเรียนรู้</small></div>
+        <div class="stat"><b>${num(S.subjects.length)}</b><small>วิชา / หมวดหมู่</small></div>
+      </div>
+      <div class="spines" aria-hidden="true">${S.subjects.map((s,i)=>`<i style="background:${esc(s.color)};height:${22+((i*13)%22)}px"></i>`).join('')}</div>
+    </div>
+  </section>
+  <div class="sec-title"><h2>เลือกวิชาที่สนใจ</h2><span class="muted">แตะที่รูปเพื่อดูสื่อทั้งหมดของวิชานั้น</span></div>
+  <div class="grid">${S.subjects.map(subjectCard).join('')||'<div class="empty">ยังไม่มีวิชา</div>'}</div>
+  <div class="sec-title" style="margin-top:34px"><h2>เพิ่มล่าสุด</h2></div>
+  <div class="grid">${S.items.slice().sort((a,b)=>(b.updatedAt||'').localeCompare(a.updatedAt||'')).slice(0,8).map(itemCard).join('')||'<div class="empty">ยังไม่มีสื่อการเรียนรู้</div>'}</div>`;
+}
+
+/* ============ การ์ดสื่อ / ตาราง ============ */
+function itemCard(i){
+  const s=subj(i.subjectId), c=cat(i.subCatId);
+  return `<article class="card item" tabindex="0" data-act="open" data-id="${i.id}">
+    ${cover(i.imageId,s,600)}
+    <div class="body">
+      <div class="tags"><span class="tag c" style="background:${esc(s.color)}">${esc(s.name)}</span>${c?`<span class="tag">${esc(c.name)}</span>`:''}${i.level?`<span class="tag">${esc(i.level)}</span>`:''}</div>
+      <h3>${esc(i.title)}</h3>
+      <div class="muted" style="font-size:14px">${i.unit?'หน่วย: '+esc(i.unit)+' · ':''}${esc(fmtDate(i.date))}</div>
+      <p class="sum">${esc(i.summary)}</p>
+      <div class="foot"><span>👤 ${esc(i.ownerName)}</span><span>👁 ${num(itemViews(i))}</span></div>
+    </div></article>`;
+}
+function sortItems(list){
+  return list.slice().sort((a,b)=>(a.unit||'').localeCompare(b.unit||'','th',{numeric:true})||(a.title||'').localeCompare(b.title||'','th',{numeric:true}));
+}
+function itemsTable(list,o){
+  o=o||{};
+  if(!list.length) return '<div class="empty tw">ไม่พบข้อมูล</div>';
+  return `<div class="tw"><table><thead><tr><th>#</th>${o.subject?'<th>วิชา</th>':''}<th>เรื่อง</th><th>หน่วย</th><th>ช่วงชั้น</th><th>วันที่</th><th>ผู้ลงข้อมูล</th><th>เปิดอ่าน</th><th>จัดการ</th></tr></thead><tbody>
+  ${list.map((i,n)=>{ const s=subj(i.subjectId), c=cat(i.subCatId); return `<tr>
+    <td>${n+1}</td>${o.subject?`<td><span class="tag c" style="background:${esc(s.color)}">${esc(s.name)}</span></td>`:''}
+    <td><span class="t-title" data-act="open" data-id="${i.id}">${esc(i.title)}</span>${c?`<br><small class="muted">${esc(c.name)}</small>`:''}${i.pdfId?' 📄':''}</td>
+    <td>${esc(i.unit)}</td><td>${esc(i.level)}</td><td style="white-space:nowrap">${esc(fmtDate(i.date))}</td><td>${esc(i.ownerName)}</td><td>${num(itemViews(i))}</td>
+    <td><div class="acts"><button class="btn sm ghost" data-act="open" data-id="${i.id}">ดู</button>
+    ${canEdit(i)?`<button class="btn sm sun" data-act="editItem" data-id="${i.id}">แก้ไข</button><button class="btn sm coral" data-act="delItem" data-id="${i.id}">ลบ</button>`:''}</div></td></tr>`; }).join('')}
+  </tbody></table></div>`;
+}
+function matches(i,q){
+  if(!q) return true;
+  const s=subj(i.subjectId), c=cat(i.subCatId);
+  const hay=[i.title,i.unit,i.level,i.summary,i.ownerName,s.name,c&&c.name,fmtDate(i.date),i.date,...(i.links||[]).map(l=>l.title)].join(' ').toLowerCase();
+  return q.toLowerCase().split(/\s+/).every(t=>hay.includes(t));
+}
+
+/* ============ หน้าวิชา ============ */
+function renderSubject(id){
+  const s=S.subjects.find(x=>x.id===id);
+  if(!s){ $('#app').innerHTML='<div class="empty">ไม่พบวิชานี้ <a href="#/">กลับหน้าหลัก</a></div>'; return; }
+  if(S.sub.id!==id) S.sub={id,cat:'',q:'',level:''};
+  hitOnce('subject:'+id);
+  const cats=S.subcats.filter(c=>c.subjectId===id);
+  $('#app').innerHTML=`
+  <div class="banner" style="--c:${esc(s.color)}"><span class="em">${esc(s.emoji)}</span><div><h2>${esc(s.name)}</h2>
+    <p>เข้าชมวิชานี้ ${num(views('subject:'+id))} ครั้ง · ${num(S.items.filter(i=>i.subjectId===id).length)} รายการ</p></div>
+    <div style="margin-left:auto"><a class="btn ghost" href="#/">← กลับ</a> ${S.user?`<button class="btn sun" data-act="addItem" data-subject="${id}">＋ เพิ่มสื่อในวิชานี้</button>`:''}</div></div>
+  <div class="chips"><button class="chip ${S.sub.cat===''?'on':''}" data-act="pickCat" data-id="">ทั้งหมด</button>
+    ${cats.map(c=>`<button class="chip ${S.sub.cat===c.id?'on':''}" data-act="pickCat" data-id="${c.id}">${esc(c.name)}</button>`).join('')}
+    ${S.user?`<button class="chip add" data-act="addCat" data-subject="${id}">＋ หมวดหมู่ย่อย</button>`:''}
+    ${S.sub.cat&&cat(S.sub.cat)&&S.user&&(isAdmin()||cat(S.sub.cat).createdBy===S.user.username)?`<button class="btn sm ghost" data-act="renCat" data-id="${S.sub.cat}">✎ ชื่อ</button><button class="btn sm coral" data-act="delCat" data-id="${S.sub.cat}">ลบหมวด</button>`:''}</div>
+  <div class="toolbar"><input id="sq" type="search" placeholder="ค้นหาในวิชา${esc(s.name)}..." value="${esc(S.sub.q)}">
+    <select id="slevel"><option value="">ทุกช่วงชั้น</option>${LEVELS.map(l=>`<option ${S.sub.level===l?'selected':''}>${esc(l)}</option>`).join('')}</select>
+    <div class="seg"><button class="${S.view==='cards'?'on':''}" data-act="setView" data-v="cards">▦ การ์ด</button><button class="${S.view==='table'?'on':''}" data-act="setView" data-v="table">☰ ตาราง</button></div></div>
+  <div id="slist"></div>`;
+  $('#sq').addEventListener('input',e=>{S.sub.q=e.target.value;renderSubjectList();});
+  $('#slevel').addEventListener('change',e=>{S.sub.level=e.target.value;renderSubjectList();});
+  renderSubjectList();
+}
+function renderSubjectList(){
+  const {id,cat:c,q,level}=S.sub;
+  const list=sortItems(S.items.filter(i=>i.subjectId===id&&(!c||i.subCatId===c)&&(!level||i.level===level||i.level==='ทุกช่วงชั้น')&&matches(i,q)));
+  const el=$('#slist'); if(!el) return;
+  if(!list.length){ el.innerHTML='<div class="empty">ยังไม่มีรายการที่ตรงกับเงื่อนไข</div>'; return; }
+  if(S.view==='table'){ el.innerHTML=itemsTable(list); return; }
+  const groups={}; list.forEach(i=>{(groups[i.unit||'ไม่ระบุหน่วย']=groups[i.unit||'ไม่ระบุหน่วย']||[]).push(i);});
+  el.innerHTML=Object.keys(groups).map(u=>`<h3 class="unit-h">${esc(u)}</h3><div class="grid">${groups[u].map(itemCard).join('')}</div>`).join('');
+}
+
+/* ============ ค้นหา ============ */
+function renderSearch(){
+  const list=sortItems(S.items.filter(i=>matches(i,S.q)));
+  const subs=S.subjects.filter(s=>S.q&&s.name.toLowerCase().includes(S.q.toLowerCase()));
+  $('#app').innerHTML=`<div class="sec-title"><h2>ผลการค้นหา “${esc(S.q)}”</h2><span class="muted">พบ ${num(list.length)} รายการ</span></div>
+   ${subs.length?`<div class="grid" style="margin-bottom:22px">${subs.map(subjectCard).join('')}</div>`:''}
+   ${list.length?`<div class="grid">${list.map(itemCard).join('')}</div>`:'<div class="empty">ไม่พบข้อมูลที่ค้นหา ลองใช้คำอื่น</div>'}`;
+}
+
+/* ============ รายละเอียดสื่อ ============ */
+function openItem(id){
+  const i=S.items.find(x=>x.id===id); if(!i) return;
+  const s=subj(i.subjectId), c=cat(i.subCatId);
+  modal(`<div class="tags"><span class="tag c" style="background:${esc(s.color)}">${esc(s.emoji)} ${esc(s.name)}</span>${c?`<span class="tag">${esc(c.name)}</span>`:''}${i.level?`<span class="tag">${esc(i.level)}</span>`:''}</div>
+    <h2 style="margin-top:8px">${esc(i.title)}</h2>
+    <div class="muted">${i.unit?'หน่วย: '+esc(i.unit)+' · ':''}วันที่ ${esc(fmtDate(i.date))} · ผู้ลงข้อมูล ${esc(i.ownerName)}</div>
+    ${i.imageId?`<div class="dcover"><img src="${img(i.imageId,1200)}" alt="${esc(i.title)}"></div>`:''}
+    ${i.summary?`<p style="white-space:pre-wrap;word-break:break-word">${esc(i.summary)}</p>`:''}
+    <div id="viewerBox"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">
+      ${i.pdfId?`<button class="btn mint" data-act="readPdf" data-id="${i.id}">📖 อ่าน e-Book (เปิดอ่าน ${num(itemViews(i))} ครั้ง)</button>
+      <a class="btn ghost" target="_blank" rel="noopener" href="https://drive.google.com/uc?export=download&id=${esc(i.pdfId)}">⬇ ดาวน์โหลด PDF</a>`:''}
+      ${canEdit(i)?`<button class="btn sun" data-act="editItem" data-id="${i.id}">แก้ไข</button><button class="btn coral" data-act="delItem" data-id="${i.id}">ลบ</button>`:''}
+    </div>
+    ${(i.links||[]).length?`<h4>ลิงก์ที่เกี่ยวข้อง</h4><div class="links">${i.links.map((l,n)=>`<a class="l" target="_blank" rel="noopener noreferrer" href="${esc(l.url)}" data-act="hitLink" data-key="link:${i.id}:${n}"><span>🔗 ${esc(l.title||l.url)}</span><small class="muted">${num(views('link:'+i.id+':'+n))} ครั้ง</small></a>`).join('')}</div>`:''}`,'wide');
+}
+function readPdf(id){
+  const i=S.items.find(x=>x.id===id); if(!i||!i.pdfId) return;
+  $('#viewerBox').innerHTML=`<iframe class="viewer" src="https://drive.google.com/file/d/${esc(i.pdfId)}/preview" allow="autoplay" title="${esc(i.title)}"></iframe>
+    <a class="hint" target="_blank" rel="noopener" href="https://drive.google.com/file/d/${esc(i.pdfId)}/view">เปิดในแท็บใหม่</a>`;
+  const k='item:'+id;
+  if(!sessionStorage.getItem('hit_'+k)){ sessionStorage.setItem('hit_'+k,'1'); api('hit',{key:k},true).then(n=>S.views[k]=n).catch(()=>{}); }
+}
+
+/* ============ ฟอร์มสื่อ ============ */
+function openItemForm(id,presetSubject){
+  if(!S.user) return toast('กรุณาเข้าสู่ระบบก่อน',true);
+  const i=id?S.items.find(x=>x.id===id):null;
+  if(id&&!i) return;
+  const sid=i?i.subjectId:(presetSubject||S.subjects[0]&&S.subjects[0].id);
+  const links=i&&i.links&&i.links.length?i.links:[];
+  const today=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+  modal(`<h2>${i?'แก้ไขข้อมูล':'เพิ่มข้อมูลสื่อการเรียนรู้'}</h2>
+  <form id="itemForm" data-id="${i?i.id:''}">
+    <div class="row2"><div><label class="f">วิชา *</label><select class="in" name="subjectId" id="fSubject">${S.subjects.map(s=>`<option value="${s.id}" ${s.id===sid?'selected':''}>${esc(s.emoji)} ${esc(s.name)}</option>`).join('')}</select></div>
+    <div><label class="f">หมวดหมู่ย่อย / วิชาเพิ่มเติม</label><div style="display:flex;gap:6px"><select class="in" name="subCatId" id="fCat"></select><button type="button" class="btn ghost" data-act="addCatInForm" title="เพิ่มหมวดหมู่ใหม่">＋</button></div></div></div>
+    <label class="f">เรื่อง *</label><input class="in" name="title" required maxlength="200" value="${esc(i?i.title:'')}">
+    <div class="row2"><div><label class="f">หน่วย</label><input class="in" name="unit" maxlength="100" placeholder="เช่น หน่วยที่ 1" value="${esc(i?i.unit:'')}"></div>
+    <div><label class="f">ช่วงชั้น</label><select class="in" name="level">${LEVELS.map(l=>`<option ${i&&i.level===l?'selected':''}>${esc(l)}</option>`).join('')}</select></div></div>
+    <label class="f">วันเดือนปี (กำหนดเองได้)</label><input class="in" type="date" name="date" value="${esc(i&&i.date?i.date:today)}">
+    <label class="f">เนื้อหาย่อ</label><textarea class="in" name="summary" maxlength="5000">${esc(i?i.summary:'')}</textarea>
+    <label class="f">ไฟล์ PDF (ไม่เกิน 20 MB)</label><input class="in" type="file" name="pdf" accept="application/pdf,.pdf">
+    ${i&&i.pdfId?`<div class="hint">ไฟล์ปัจจุบัน: ${esc(i.pdfName||'PDF')} — <label><input type="checkbox" name="removePdf"> ลบไฟล์นี้</label> (เลือกไฟล์ใหม่เพื่อแทนที่)</div>`:''}
+    <label class="f">ลิงก์ที่เกี่ยวข้อง (ไม่ใส่ก็ได้)</label><div id="linkRows"></div>
+    <button type="button" class="btn ghost sm" data-act="addLinkRow">＋ เพิ่มลิงก์</button>
+    <label class="f">รูปหน้าปก / รูปที่เกี่ยวข้อง (JPG, PNG, GIF เคลื่อนไหว ไม่เกิน 5 MB)</label>
+    <input class="in" type="file" name="image" id="fImage" accept="image/jpeg,image/png,image/gif,image/webp">
+    <div id="imgPrev">${i&&i.imageId?`<img class="preview" src="${img(i.imageId,400)}" alt=""><label class="hint"><input type="checkbox" name="removeImage"> ลบรูปนี้</label>`:''}</div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:18px"><button type="button" class="btn ghost" data-close>ยกเลิก</button><button class="btn sun" type="submit">💾 บันทึก</button></div>
+  </form>`);
+  const fillCats=()=>{ const sId=$('#fSubject').value; const cur=i&&i.subjectId===sId?i.subCatId:($('#fCat').value||'');
+    $('#fCat').innerHTML='<option value="">— ไม่ระบุ —</option>'+S.subcats.filter(c=>c.subjectId===sId).map(c=>`<option value="${c.id}" ${c.id===cur?'selected':''}>${esc(c.name)}</option>`).join(''); };
+  fillCats(); $('#fSubject').addEventListener('change',()=>{ $('#fCat').value=''; fillCats(); });
+  (links.length?links:[{}]).forEach(addLinkRow);
+  $('#fImage').addEventListener('change',e=>{ const f=e.target.files[0]; if(!f) return;
+    if(f.size>MAX_IMG){ toast('รูปภาพต้องไม่เกิน 5 MB',true); e.target.value=''; return; }
+    $('#imgPrev').innerHTML=`<img class="preview" src="${URL.createObjectURL(f)}" alt="ตัวอย่าง">`; });
+}
+function addLinkRow(l){
+  const d=document.createElement('div'); d.className='linkrow'; l=l&&l.url!==undefined?l:{};
+  d.innerHTML=`<input class="in" placeholder="ชื่อลิงก์" maxlength="100" value="${esc(l.title||'')}"><input class="in" type="url" placeholder="https://..." value="${esc(l.url||'')}"><button type="button" class="btn coral sm" data-act="delLinkRow">✕</button>`;
+  $('#linkRows').appendChild(d);
+}
+async function submitItem(form){
+  const f=form.elements, btn=form.querySelector('[type=submit]'); btn.disabled=true;
+  try{
+    const item={id:form.dataset.id||undefined,subjectId:f.subjectId.value,subCatId:f.subCatId.value,title:f.title.value,unit:f.unit.value,
+      level:f.level.value,date:f.date.value,summary:f.summary.value,removePdf:f.removePdf&&f.removePdf.checked,removeImage:f.removeImage&&f.removeImage.checked,
+      links:[...form.querySelectorAll('.linkrow')].map(r=>({title:r.children[0].value,url:r.children[1].value.trim()})).filter(l=>l.url)};
+    if(f.image.files[0]) item.image=await prepImage(f.image.files[0]);
+    if(f.pdf.files[0]) item.pdf=await prepPdf(f.pdf.files[0]);
+    loading(true); $('#loader div').textContent='กำลังอัปโหลดและบันทึก... โปรดรอสักครู่';
+    await api('itemSave',{item},true);
+    await loadData(true);
+    closeModal(); toast('บันทึกข้อมูลเรียบร้อย'); route();
+  }catch(e){ toast(e.message,true); btn.disabled=false; }
+  finally{ loading(false); $('#loader div').textContent='กำลังดำเนินการ...'; }
+}
+async function deleteItem(id){
+  const i=S.items.find(x=>x.id===id); if(!i||!confirm(`ลบ “${i.title}” ใช่หรือไม่? การลบไม่สามารถกู้คืนได้`)) return;
+  const ok=await run(async()=>{ await api('itemDelete',{id}); await loadData(true); return true; },'ลบข้อมูลแล้ว');
+  if(ok){ closeModal(); route(); }
+}
+
+/* ============ หมวดหมู่ย่อย ============ */
+async function addCat(subjectId,fromForm){
+  const name=(prompt('ชื่อหมวดหมู่ย่อย / วิชาเพิ่มเติม')||'').trim(); if(!name) return;
+  const nid=await run(()=>api('subCatSave',{subjectId,name}),'เพิ่มหมวดหมู่แล้ว'); if(!nid) return;
+  await loadData(true);
+  if(fromForm){ const cur=$('#fCat'); const opt=document.createElement('option'); opt.value=nid; opt.textContent=name; cur.appendChild(opt); cur.value=nid; }
+  else route();
+}
+async function renameCat(id){
+  const c=cat(id); const name=(prompt('ชื่อใหม่',c.name)||'').trim(); if(!name) return;
+  if(await run(()=>api('subCatSave',{id,name}),'แก้ไขแล้ว')){ await loadData(true); route(); }
+}
+async function deleteCat(id){
+  if(!confirm('ลบหมวดหมู่นี้ใช่หรือไม่?')) return;
+  if(await run(()=>api('subCatDelete',{id}),'ลบหมวดหมู่แล้ว')){ S.sub.cat=''; await loadData(true); route(); }
+}
+
+/* ============ เข้าสู่ระบบ ============ */
+function openLogin(){
+  modal(`<h2>🔑 เข้าสู่ระบบ</h2><p class="muted">สำหรับครูผู้สอนและผู้ดูแลระบบ (ผู้เยี่ยมชมไม่ต้องเข้าสู่ระบบ)</p>
+  <form id="loginForm"><label class="f">ชื่อผู้ใช้</label><input class="in" name="u" autocomplete="username" required>
+  <label class="f">รหัสผ่าน</label><input class="in" name="p" type="password" autocomplete="current-password" required>
+  <div style="margin-top:16px;text-align:right"><button class="btn sun" type="submit">เข้าสู่ระบบ</button></div></form>`);
+  $('#loginForm [name=u]').focus();
+}
+
+/* ============ สมุดเยี่ยม ============ */
+async function renderGuestbook(){
+  $('#app').innerHTML=`<div class="sec-title"><h2>✍️ สมุดเยี่ยม</h2><span class="muted">ฝากข้อความ ข้อเสนอแนะ หรือคำทักทายได้เลย</span></div>
+  <div class="gb"><form class="panel" id="gbForm">
+    <label class="f" style="margin-top:0">ฉันคือ</label>
+    <div class="radio">${GB_TYPES.map((t,n)=>`<label><input type="radio" name="type" value="${t}" ${n===0?'checked':''}><span>${t==='บุคคลทั่วไป'?'🙂':t==='นักเรียน'?'🎒':'👩‍🏫'} ${t}</span></label>`).join('')}</div>
+    <label class="f">ชื่อ</label><input class="in" name="name" maxlength="60" required>
+    <label class="f">ข้อความ</label><textarea class="in" name="message" maxlength="500" required></textarea>
+    <input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+    <div style="margin-top:14px"><button class="btn sun" type="submit">ส่งข้อความ</button></div></form>
+    <div id="gbList"><div class="empty">กำลังโหลด...</div></div></div>`;
+  loadGuests();
+}
+async function loadGuests(){
+  try{ S.gb=await api('guestList',{},true); }catch(e){ if($('#gbList')) $('#gbList').innerHTML=`<div class="err-box">${esc(e.message)}</div>`; return; }
+  const el=$('#gbList'); if(!el) return;
+  el.innerHTML=S.gb.length?S.gb.map(g=>`<div class="msg"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>${esc(g.name)}</b><span class="tag c ${GB_CLS[g.type]||''}">${esc(g.type)}</span><small class="muted">${esc(fmtTime(g.createdAt))}</small>
+    ${isAdmin()?`<button class="btn sm coral" style="margin-left:auto" data-act="delGuest" data-id="${g.id}">ลบ</button>`:''}</div><p>${esc(g.message)}</p></div>`).join(''):'<div class="empty">ยังไม่มีข้อความ เป็นคนแรกที่เขียนสิ!</div>';
+}
+
+/* ============ หน้าจัดการ ============ */
+function renderManage(){
+  if(!S.user){ $('#app').innerHTML='<div class="panel empty">กรุณาเข้าสู่ระบบเพื่อจัดการข้อมูล<br><br><button class="btn sun" data-act="login">🔑 เข้าสู่ระบบ</button></div>'; return; }
+  const tabs=[['items','📄 สื่อการเรียนรู้'],['subjects','🖼️ วิชาและรูปหน้าปก'],['cats','🗂️ หมวดหมู่ย่อย']];
+  if(isAdmin()) tabs.push(['users','👥 ผู้ใช้งาน'],['guest','✍️ สมุดเยี่ยม'],['settings','⚙️ ตั้งค่าเว็บ']);
+  tabs.push(['account','🔒 บัญชีของฉัน']);
+  if(!tabs.find(t=>t[0]===S.tab)) S.tab='items';
+  $('#app').innerHTML=`<div class="sec-title"><h2>จัดการข้อมูล</h2><span class="muted">${isAdmin()?'ผู้ดูแลระบบ: จัดการได้ทุกส่วน':'ครูผู้สอน: จัดการได้เฉพาะข้อมูลของตนเอง'}</span></div>
+  <div class="tabs">${tabs.map(t=>`<button class="${S.tab===t[0]?'on':''}" data-act="tab" data-t="${t[0]}">${t[1]}</button>`).join('')}</div><div id="tabBody"></div>`;
+  ({items:tabItems,subjects:tabSubjects,cats:tabCats,users:tabUsers,guest:tabGuest,settings:tabSettings,account:tabAccount})[S.tab]();
+}
+function tabItems(){
+  if(S.mine===null) S.mine=!isAdmin();
+  $('#tabBody').innerHTML=`<div class="toolbar"><button class="btn sun" data-act="addItem">＋ เพิ่มสื่อ</button>
+    <select id="mgS"><option value="">ทุกวิชา</option>${S.subjects.map(s=>`<option value="${s.id}" ${S.mgSubject===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select>
+    <input id="mgQ" type="search" placeholder="ค้นหาในตาราง..." value="${esc(S.mgQ)}">
+    <label><input type="checkbox" id="mgMine" ${S.mine?'checked':''}> เฉพาะของฉัน</label></div><div id="mgList"></div>`;
+  const draw=()=>{ const list=sortItems(S.items.filter(i=>(!S.mgSubject||i.subjectId===S.mgSubject)&&(!S.mine||i.owner===S.user.username)&&matches(i,S.mgQ)))
+      .sort((a,b)=>subj(a.subjectId).name.localeCompare(subj(b.subjectId).name,'th'));
+    $('#mgList').innerHTML=`<p class="muted">ทั้งหมด ${num(list.length)} รายการ</p>`+itemsTable(list,{subject:true}); };
+  $('#mgS').onchange=e=>{S.mgSubject=e.target.value;draw();}; $('#mgQ').oninput=e=>{S.mgQ=e.target.value;draw();}; $('#mgMine').onchange=e=>{S.mine=e.target.checked;draw();};
+  draw();
+}
+function tabSubjects(){
+  $('#tabBody').innerHTML=`${isAdmin()?'<div class="toolbar"><button class="btn sun" data-act="subjForm">＋ เพิ่มวิชา</button></div>':''}
+  <p class="muted">ครูทุกคนกำหนดรูปหน้าปกวิชาได้ (JPG, PNG, GIF ไม่เกิน 5 MB) รูปจะแสดงเป็นการ์ดในหน้าหลัก</p>
+  <div class="grid">${S.subjects.map(s=>`<div class="card" style="border-bottom:6px solid ${esc(s.color)}">${cover(s.imageId,s,500)}
+    <div style="padding:12px 14px"><h3>${esc(s.name)}</h3><div class="hint">${num(S.items.filter(i=>i.subjectId===s.id).length)} รายการ</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="btn sm mint" data-act="subjImg" data-id="${s.id}">เปลี่ยนรูป</button>
+    ${s.imageId?`<button class="btn sm ghost" data-act="subjImgDel" data-id="${s.id}">ลบรูป</button>`:''}
+    ${isAdmin()?`<button class="btn sm sun" data-act="subjForm" data-id="${s.id}">แก้ไข</button><button class="btn sm coral" data-act="subjDel" data-id="${s.id}">ลบ</button>`:''}</div></div></div>`).join('')}</div>`;
+}
+function tabCats(){
+  $('#tabBody').innerHTML=`<p class="muted">เพิ่มหมวดหมู่ย่อยหรือวิชาเพิ่มเติมให้แต่ละวิชา ${isAdmin()?'':'(แก้ไข/ลบได้เฉพาะที่ตนเองสร้าง)'}</p>
+  ${S.subjects.map(s=>{ const cs=S.subcats.filter(c=>c.subjectId===s.id); return `<div class="panel" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><h3>${esc(s.emoji)} ${esc(s.name)}</h3><button class="btn sm sun" data-act="addCat" data-subject="${s.id}">＋ เพิ่มหมวด</button></div>
+   <div class="chips" style="margin-top:8px">${cs.length?cs.map(c=>`<span class="chip">${esc(c.name)} ${isAdmin()||c.createdBy===S.user.username?`<a href="#" data-act="renCat" data-id="${c.id}" title="แก้ชื่อ">✎</a> <a href="#" data-act="delCat" data-id="${c.id}" title="ลบ">🗑</a>`:''}</span>`).join(''):'<span class="muted">ยังไม่มีหมวดหมู่ย่อย</span>'}</div></div>`; }).join('')}`;
+}
+async function tabUsers(){
+  $('#tabBody').innerHTML='<div class="empty">กำลังโหลด...</div>';
+  let users; try{ users=await api('userList',{},true); }catch(e){ $('#tabBody').innerHTML=`<div class="err-box">${esc(e.message)}</div>`; return; }
+  S.users=users;
+  $('#tabBody').innerHTML=`<div class="toolbar"><button class="btn sun" data-act="userForm">＋ เพิ่มครู / ผู้ดูแล</button></div>
+  <div class="tw"><table><thead><tr><th>ชื่อผู้ใช้</th><th>ชื่อ-นามสกุล</th><th>สิทธิ์</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody>
+  ${users.map(u=>`<tr><td>${esc(u.username)}</td><td>${esc(u.name)}</td><td>${u.role==='admin'?'ผู้ดูแลระบบ':'ครูผู้สอน'}</td><td>${u.active?'✅ ใช้งาน':'⛔ ปิด'}</td>
+   <td><div class="acts"><button class="btn sm sun" data-act="userForm" data-id="${esc(u.username)}">แก้ไข</button><button class="btn sm coral" data-act="userDel" data-id="${esc(u.username)}">ลบ</button></div></td></tr>`).join('')}</tbody></table></div>`;
+}
+async function tabGuest(){
+  $('#tabBody').innerHTML='<div id="gbList"><div class="empty">กำลังโหลด...</div></div>'; loadGuests();
+}
+function tabSettings(){
+  const s=S.settings;
+  $('#tabBody').innerHTML=`<form class="panel" id="setForm" style="max-width:640px">
+   <label class="f" style="margin-top:0">ชื่อเว็บไซต์</label><input class="in" name="siteName" value="${esc(s.siteName)}" maxlength="100">
+   <label class="f">ชื่อโรงเรียน</label><input class="in" name="schoolName" value="${esc(s.schoolName)}" maxlength="150">
+   <label class="f">ข้อความต้อนรับหน้าหลัก</label><textarea class="in" name="tagline" maxlength="300">${esc(s.tagline)}</textarea>
+   <label class="f">โลโก้โรงเรียน (ไม่เกิน 5 MB)</label><input class="in" type="file" name="logo" accept="image/*">
+   ${s.logoId?'<label class="hint"><input type="checkbox" name="removeLogo"> ลบโลโก้เดิม</label>':''}
+   <div style="margin-top:16px"><button class="btn sun" type="submit">💾 บันทึกการตั้งค่า</button></div></form>`;
+}
+function tabAccount(){
+  $('#tabBody').innerHTML=`<form class="panel" id="pwForm" style="max-width:420px"><p>เข้าสู่ระบบเป็น <b>${esc(S.user.name)}</b> (${esc(S.user.username)})</p>
+   <label class="f">รหัสผ่านเดิม</label><input class="in" type="password" name="o" required autocomplete="current-password">
+   <label class="f">รหัสผ่านใหม่ (อย่างน้อย 6 ตัว)</label><input class="in" type="password" name="n" minlength="6" required autocomplete="new-password">
+   <div style="margin-top:14px"><button class="btn sun" type="submit">เปลี่ยนรหัสผ่าน</button></div></form>`;
+}
+function subjForm(id){
+  const s=id?subj(id):{name:'',emoji:'📚',color:'#4dabf7',sort:S.subjects.length+1};
+  modal(`<h2>${id?'แก้ไขวิชา':'เพิ่มวิชา'}</h2><form id="subjForm" data-id="${id||''}">
+   <label class="f">ชื่อวิชา *</label><input class="in" name="name" required maxlength="60" value="${esc(s.name)}">
+   <div class="row2"><div><label class="f">อีโมจิ</label><input class="in" name="emoji" maxlength="4" value="${esc(s.emoji)}"></div>
+   <div><label class="f">สีประจำวิชา</label><input class="in" type="color" name="color" value="${esc(s.color)}" style="height:46px;padding:4px"></div></div>
+   <label class="f">ลำดับการแสดง</label><input class="in" type="number" name="sort" value="${esc(s.sort)}">
+   <div style="margin-top:16px;text-align:right"><button class="btn sun" type="submit">บันทึก</button></div></form>`);
+}
+function userForm(username){
+  const u=username?S.users.find(x=>x.username===username):{username:'',name:'',role:'teacher',active:true};
+  modal(`<h2>${username?'แก้ไขผู้ใช้':'เพิ่มผู้ใช้'}</h2><form id="userForm" data-new="${username?'':'1'}">
+   <label class="f">ชื่อผู้ใช้ (a-z, 0-9) *</label><input class="in" name="username" required value="${esc(u.username)}" ${username?'readonly':''}>
+   <label class="f">ชื่อ-นามสกุล *</label><input class="in" name="name" required value="${esc(u.name)}">
+   <label class="f">สิทธิ์</label><select class="in" name="role"><option value="teacher" ${u.role==='teacher'?'selected':''}>ครูผู้สอน</option><option value="admin" ${u.role==='admin'?'selected':''}>ผู้ดูแลระบบ</option></select>
+   <label class="f">รหัสผ่าน ${username?'(เว้นว่างถ้าไม่เปลี่ยน)':'(อย่างน้อย 6 ตัว) *'}</label><input class="in" name="password" type="text" ${username?'':'required'} minlength="6" autocomplete="off">
+   <label class="f"><input type="checkbox" name="active" ${u.active?'checked':''}> เปิดใช้งานบัญชี</label>
+   <div style="margin-top:16px;text-align:right"><button class="btn sun" type="submit">บันทึก</button></div></form>`);
+}
+
+/* ============ Event delegation ============ */
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('[data-act]'); if(!t) return;
+  const a=t.dataset.act, id=t.dataset.id;
+  if(a!=='hitLink') e.preventDefault();
+  switch(a){
+    case 'login': openLogin(); break;
+    case 'logout': await run(()=>api('logout',{},true).catch(()=>{})); setUser(null,''); toast('ออกจากระบบแล้ว'); route(true); break;
+    case 'goSubject': location.hash='#/s/'+id; break;
+    case 'open': openItem(id); break;
+    case 'readPdf': readPdf(id); break;
+    case 'hitLink': { const k=t.dataset.key; api('hit',{key:k},true).then(n=>{S.views[k]=n;}).catch(()=>{}); break; }
+    case 'pickCat': S.sub.cat=id; renderSubject(S.sub.id); break;
+    case 'setView': S.view=t.dataset.v; localStorage.setItem('lib_view',S.view); renderSubject(S.sub.id); break;
+    case 'addItem': openItemForm(null,t.dataset.subject||S.mgSubject); break;
+    case 'editItem': closeModal(); openItemForm(id); break;
+    case 'delItem': deleteItem(id); break;
+    case 'addCat': addCat(t.dataset.subject); break;
+    case 'addCatInForm': addCat($('#fSubject').value,true); break;
+    case 'renCat': renameCat(id); break;
+    case 'delCat': deleteCat(id); break;
+    case 'addLinkRow': addLinkRow(); break;
+    case 'delLinkRow': t.parentNode.remove(); break;
+    case 'tab': S.tab=t.dataset.t; renderManage(); break;
+    case 'subjForm': subjForm(id); break;
+    case 'subjDel': if(confirm('ลบวิชานี้ใช่หรือไม่? (ต้องไม่มีสื่อในวิชา)')&&await run(()=>api('subjectDelete',{id}),'ลบวิชาแล้ว')){ await loadData(true); renderManage(); } break;
+    case 'subjImg': { const f=await pickFile('image/jpeg,image/png,image/gif,image/webp'); if(!f) break;
+      const ok=await run(async()=>{ const image=await prepImage(f); await api('subjectImage',{id,image}); await loadData(true); return true; },'เปลี่ยนรูปหน้าปกแล้ว'); if(ok) renderManage(); break; }
+    case 'subjImgDel': if(await run(()=>api('subjectImage',{id,remove:true}),'ลบรูปแล้ว')){ await loadData(true); renderManage(); } break;
+    case 'userForm': userForm(id); break;
+    case 'userDel': if(confirm('ลบผู้ใช้ '+id+' ใช่หรือไม่? (สื่อที่เคยลงไว้จะยังอยู่)')&&await run(()=>api('userDelete',{username:id}),'ลบผู้ใช้แล้ว')) tabUsers(); break;
+    case 'delGuest': if(confirm('ลบข้อความนี้ใช่หรือไม่?')&&await run(()=>api('guestDelete',{id}),'ลบแล้ว')) loadGuests(); break;
+  }
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.matches('article.item[data-act]')) openItem(e.target.dataset.id); });
+
+document.addEventListener('submit',async e=>{
+  e.preventDefault(); const f=e.target, fe=f.elements;
+  if(f.id==='loginForm'){
+    const r=await run(()=>api('login',{username:fe.u.value,password:fe.p.value})); if(!r) return;
+    setUser(r.user,r.token); closeModal(); toast('ยินดีต้อนรับ '+r.user.name); route();
+  }else if(f.id==='itemForm') submitItem(f);
+  else if(f.id==='gbForm'){
+    const ok=await run(()=>api('guestAdd',{name:fe.name.value,type:f.querySelector('[name=type]:checked').value,message:fe.message.value,website:fe.website.value}),'ขอบคุณสำหรับข้อความ 💛');
+    if(ok){ fe.message.value=''; loadGuests(); }
+  }else if(f.id==='subjForm'){
+    if(await run(()=>api('subjectSave',{id:f.dataset.id||undefined,name:fe.name.value,emoji:fe.emoji.value,color:fe.color.value,sort:fe.sort.value}),'บันทึกวิชาแล้ว')){ closeModal(); await loadData(true); renderManage(); }
+  }else if(f.id==='userForm'){
+    if(await run(()=>api('userSave',{isNew:!!f.dataset.new,username:fe.username.value,name:fe.name.value,role:fe.role.value,password:fe.password.value,active:fe.active.checked}),'บันทึกผู้ใช้แล้ว')){ closeModal(); tabUsers(); }
+  }else if(f.id==='setForm'){
+    const ok=await run(async()=>{ const d={siteName:fe.siteName.value,schoolName:fe.schoolName.value,tagline:fe.tagline.value,removeLogo:fe.removeLogo&&fe.removeLogo.checked};
+      if(fe.logo.files[0]) d.logo=await prepImage(fe.logo.files[0]); await api('settingsSave',d); await loadData(true); return true; },'บันทึกการตั้งค่าแล้ว'); if(ok) tabSettings();
+  }else if(f.id==='pwForm'){
+    if(await run(()=>api('changePassword',{oldPassword:fe.o.value,newPassword:fe.n.value}),'เปลี่ยนรหัสผ่านแล้ว')) f.reset();
+  }
+});
+
+/* ============ เริ่มต้น ============ */
+(async function start(){
+  if(API_URL.indexOf('PASTE_')===0){ $('#app').innerHTML='<div class="err-box">ยังไม่ได้ตั้งค่า API_URL ใน index.html (ดูคู่มือการติดตั้ง)</div>'; return; }
+  try{
+    await loadData(true);
+    if(S.token) api('me',{},true).catch(()=>{});
+    route();
+  }catch(e){ $('#app').innerHTML=`<div class="err-box">โหลดข้อมูลไม่สำเร็จ: ${esc(e.message)}</div>`; }
+})();
+</script>
+</body>
+</html>
